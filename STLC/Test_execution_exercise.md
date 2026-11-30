@@ -112,20 +112,164 @@ Fehlerangriff zu Versandkostenberechnung
 # Bugtickets
 
 ### id: Age-Val-5
-**Titel:** Kurz und präzise, was wo nicht funktioniert (z. B. „Rabattcode wird im Warenkorb bei Gastbestellung nicht abgezogen“).
-**Datum, Uhrzeit & Autor:** Dni, 18.11.2026, 14:24 Uhr
-**Status:** offen
+- **Titel:** Keine Fehlermeldung bei Alterseingabe mit Alter über 150 Jahre
+- **Datum, Uhrzeit & Autor:** Dni, 18.11.2026, 14:24 Uhr
+- **Status:** offen
 
-**Umgebung & Zuordnung (Kontext)Testobjekt & Version:** Welche genaue Software-Version oder Build-Nummer wurde getestet? (Extrem wichtig für das Konfigurationsmanagement).
-**Testumgebung:** Windows 11, Chrome Version 157, Live-Umgebung).
-**Teststufe & Testaktivität:** Abnahmetest
-**Verknüpfung:** - 
+- **Umgebung & Zuordnung (Kontext)Testobjekt & Version:** Live-Umgebung
+- **Testumgebung:** Windows 11, Chrome Version 157, Live-Umgebung
+- **Teststufe & Testaktivität:** Abnahmetest
+- **Verknüpfung:** - 
 
-**Vorbedingungen:** Was muss vor dem Start eingerichtet sein (z. B. „Nutzer ist nicht eingeloggt, 1 Artikel liegt im Warenkorb“)?
-**Schritte zur Reproduktion:** Exakte, nummerierte Klick-Anleitung, damit der Entwickler den Fehler 1:1 nachbauen kann.
-**Tatsächliches Ergebnis**: Was ist wirklich passiert (inkl. genauer Fehlermeldung)?
-**Erwartetes Ergebnis**: Was hätte laut Spezifikation passieren müssen?Anhänge / 
-**Beweise:** Screenshots, Videoaufnahmen, Log-Dateien oder Netzwerk-Traces.
+- **Vorbedingungen:** Nutzer ist nicht eingeloggt
+- **Schritte zur Reproduktion:** 
+  - öffne Website https://grocerymate.masterschool.com/
+  - klick auf "Shop"
+  - es öffnet sich Popup zur "Geburtstagseingabe"
+  - Aktuelles Datum - 150 Jahre eingeben
+- **Tatsächliches Ergebnis**: Eingabe akzeptiert (Alkohol wird angezeigt)
+- **Erwartetes Ergebnis**: Fehlermeldung das Eingabe ungültig ist
 
-**Schweregrad:** hoch, mittel, gering
-**Priorität:** *zu klären*
+- **Schweregrad:** hoch
+- **Priorität:** *zu klären*
+
+---
+
+### id: Age-Val-6
+- **Titel:** Keine Fehlermeldung bei Alterseingabe mit Geburtsdatum in der Zukunft
+- **Datum, Uhrzeit & Autor:** Dni, 18.11.2026, 14:38 Uhr
+- **Status:** offen
+
+- **Umgebung & Zuordnung (Kontext)Testobjekt & Version:** Live-Umgebung
+- **Testumgebung:** Windows 11, Chrome Version 157, Live-Umgebung
+- **Teststufe & Testaktivität:** Abnahmetest
+- **Verknüpfung:** - 
+
+- **Vorbedingungen:** Nutzer ist nicht eingeloggt
+- **Schritte zur Reproduktion:** 
+  - öffne Website https://grocerymate.masterschool.com/
+  - klick auf "Shop"
+  - es öffnet sich Popup zur "Geburtstagseingabe"
+  - Datum von Morgen eingeben
+- **Tatsächliches Ergebnis**: Eingabe abgelehnt (Alkohol wird nicht angezeigt)
+- **Erwartetes Ergebnis**: Fehlermeldung das Eingabe ungültig ist
+
+- **Schweregrad:** mittel
+- **Priorität:** *zu klären*
+
+---
+
+### id: Age-Val-8
+- **Titel:** Keine Fehlermeldung bei Alterseingabe mit Zahlen außerhalb der erlaubten Datumsrange
+- **Datum, Uhrzeit & Autor:** Dni, 18.11.2026, 14:45 Uhr
+- **Status:** offen
+
+- **Umgebung & Zuordnung (Kontext)Testobjekt & Version:** Live-Umgebung
+- **Testumgebung:** Windows 11, Chrome Version 157, Live-Umgebung
+- **Teststufe & Testaktivität:** Abnahmetest
+- **Verknüpfung:** - 
+
+- **Vorbedingungen:** Nutzer ist nicht eingeloggt
+- **Schritte zur Reproduktion:** 
+  - öffne Website https://grocerymate.masterschool.com/
+  - klick auf "Shop"
+  - es öffnet sich Popup zur "Geburtstagseingabe"
+  - 40-13-2026 als Datum eingeben
+- **Tatsächliches Ergebnis**: Eingabe abgelehnt (Alkohol wird nicht angezeigt)
+- **Erwartetes Ergebnis**: Fehlermeldung das Eingabe ungültig ist
+
+- **Schweregrad:** mittel
+- **Priorität:** *zu klären*
+
+---
+
+### id: Age-Val-9
+- **Titel:** Keine Fehlermeldung bei Alterseingabe mit Buchstaben
+- **Datum, Uhrzeit & Autor:** Dni, 18.11.2026, 14:52 Uhr
+- **Status:** offen
+
+- **Umgebung & Zuordnung (Kontext)Testobjekt & Version:** Live-Umgebung
+- **Testumgebung:** Windows 11, Chrome Version 157, Live-Umgebung
+- **Teststufe & Testaktivität:** Abnahmetest
+- **Verknüpfung:** - 
+
+- **Vorbedingungen:** Nutzer ist nicht eingeloggt
+- **Schritte zur Reproduktion:** 
+  - öffne Website https://grocerymate.masterschool.com/
+  - klick auf "Shop"
+  - es öffnet sich Popup zur "Geburtstagseingabe"
+  - achtzehn als Datum eingeben
+- **Tatsächliches Ergebnis**: Eingabe abgelehnt (Alkohol wird nicht angezeigt)
+- **Erwartetes Ergebnis**: Fehlermeldung das Eingabe ungültig ist
+
+- **Schweregrad:** mittel
+- **Priorität:** *zu klären*
+
+---
+
+### id: Age-Val-12
+- **Titel:** Keine Alterssperre, wenn Direktlink verwendet
+- **Datum, Uhrzeit & Autor:** Dni, 18.11.2026, 15:04 Uhr
+- **Status:** offen
+
+- **Umgebung & Zuordnung (Kontext)Testobjekt & Version:** Live-Umgebung
+- **Testumgebung:** Windows 11, Chrome Version 157, Live-Umgebung
+- **Teststufe & Testaktivität:** Abnahmetest
+- **Verknüpfung:** - 
+
+- **Vorbedingungen:** Nutzer ist nicht eingeloggt
+- **Schritte zur Reproduktion:** 
+  - neues Browserfenster öffnen
+  - link rein kopieren (https://grocerymate.masterschool.com/product/66b3a57b3fd5048eacb47a7b)
+- **Tatsächliches Ergebnis**: Cider wird angezeigt
+- **Erwartetes Ergebnis**: Popup zu Alterseingabe erscheint
+
+- **Schweregrad:** hoch
+- **Priorität:** *zu klären*
+
+---
+
+### id: Rec-Txt-6
+- **Titel:** Beim Editieren einer Rezension ist script-injection möglich
+- **Datum, Uhrzeit & Autor:** Dni, 18.11.2026, 15:38 Uhr
+- **Status:** offen
+
+- **Umgebung & Zuordnung (Kontext)Testobjekt & Version:** Live-Umgebung
+- **Testumgebung:** Windows 11, Chrome Version 157, Live-Umgebung
+- **Teststufe & Testaktivität:** Abnahmetest
+- **Verknüpfung:** - 
+
+- **Vorbedingungen:** Nutzer ist eingeloggt, hat Produkt gekauft, ist auf Produktseite
+- **Schritte zur Reproduktion:** 
+  - Sterne vergeben
+  - klick auf "Send"
+  - nach dem erfolgreichen versenden bei Rezenssion auf "..." klicken
+  - im Dropdown-Menü "Edit" klicken
+  - im Comment"-Feld "<script>alert(1)</script>" eingeben
+  - auf "Save Changes" klicken
+- **Tatsächliches Ergebnis**: Eingabe wird akzeptiert und angezeigt
+- **Erwartetes Ergebnis**: Fehlermeldung "ungültige Eingabe"
+
+- **Schweregrad:** hoch
+- **Priorität:** *zu klären*
+
+---
+
+### id: Shp-Flo-3
+- **Titel:** Kein Liveupdate, wenn Warenkorbwert unter 20€ fällt und Versandkosten wieder anfallen
+- **Datum, Uhrzeit & Autor:** Dni, 18.11.2026, 16:08 Uhr
+- **Status:** offen
+
+- **Umgebung & Zuordnung (Kontext)Testobjekt & Version:** Live-Umgebung
+- **Testumgebung:** Windows 11, Chrome Version 157, Live-Umgebung
+- **Teststufe & Testaktivität:** Abnahmetest
+- **Verknüpfung:** - 
+
+- **Vorbedingungen:** Nutzer ist eingeloggt, Produkte im Wert von über 20€ im Warenkorb
+- **Schritte zur Reproduktion:** 
+  - Produkt aus Warenkob löschen, sodass Warenkobwert unter 20€
+- **Tatsächliches Ergebnis**: Neuer Warenkorbwert ist unter 20€, aber keine Versandkosten berechnet
+- **Erwartetes Ergebnis**: 5€ Versandkosten auf den Preis und Hinweis wieder eingeblendet, dass ab 20€ Versandkostenfrei
+
+- **Schweregrad:** hoch
+- **Priorität:** *zu klären*

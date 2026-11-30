@@ -109,4 +109,23 @@ Fehlerangriff zu Versandkostenberechnung
 - Mehrfach-Klicks: Sehr schnelles mehrmaliges Klicken auf „Artikel löschen“ und schnell Bestellen. - pass
 - Gleichzeitige Tabs: Den Warenkorb in zwei Browser-Tabs öffnen. In Tab 1 einen Artikel löschen (unter 20 € fallen) und in Tab 2 direkt auf „Zur Kasse“ klicken. - pass
 
-### Performancetest
+# Bugtickets
+
+### id: Age-Val-5
+**Titel:** Kurz und präzise, was wo nicht funktioniert (z. B. „Rabattcode wird im Warenkorb bei Gastbestellung nicht abgezogen“).
+**Datum, Uhrzeit & Autor:** Dni, 18.11.2026, 14:24 Uhr
+**Status:** offen
+
+**Umgebung & Zuordnung (Kontext)Testobjekt & Version:** Welche genaue Software-Version oder Build-Nummer wurde getestet? (Extrem wichtig für das Konfigurationsmanagement).
+**Testumgebung:** Windows 11, Chrome Version 157, Live-Umgebung).
+**Teststufe & Testaktivität:** Abnahmetest
+**Verknüpfung:** - 
+
+**Vorbedingungen:** Was muss vor dem Start eingerichtet sein (z. B. „Nutzer ist nicht eingeloggt, 1 Artikel liegt im Warenkorb“)?
+**Schritte zur Reproduktion:** Exakte, nummerierte Klick-Anleitung, damit der Entwickler den Fehler 1:1 nachbauen kann.
+**Tatsächliches Ergebnis**: Was ist wirklich passiert (inkl. genauer Fehlermeldung)?
+**Erwartetes Ergebnis**: Was hätte laut Spezifikation passieren müssen?Anhänge / 
+**Beweise:** Screenshots, Videoaufnahmen, Log-Dateien oder Netzwerk-Traces.
+
+**Schweregrad:** hoch, mittel, gering
+**Priorität:** *zu klären*

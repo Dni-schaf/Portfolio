@@ -7,8 +7,10 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select
 from selenium.common.exceptions import TimeoutException
-import time
 
+USERNAME = "Testuser2026"
+EMAIL = "Testuser2026@web.de"
+PASSWORD = "123456"
 
 def maybe_handle_cookie_banner(driver):
     wait = WebDriverWait(driver, 3)  # kürzer, weil optional
@@ -29,11 +31,14 @@ def maybe_handle_cookie_banner(driver):
     except TimeoutException:
         pass
 
+
 @pytest.fixture
 def driver():
     options = Options()
+    #options.add_argument("--headless=new")
     d = webdriver.Chrome(options=options)
-    d.maximize_window()
+    #d.maximize_window()
+    d.set_window_size(600, 900)
     yield d
     d.quit()
 
@@ -70,20 +75,19 @@ def test_automationexercise(driver):
             (By.CSS_SELECTOR, "input[data-qa='signup-name']")
         )
     )
-    signup_name.send_keys("Testuser2026")
+    signup_name.send_keys(USERNAME)
 
     signup_email = driver.find_element(
         By.CSS_SELECTOR,
         "input[data-qa='signup-email']"
     )
-    signup_email.send_keys("Testuser2026@web.de" + Keys.ENTER)
+    signup_email.send_keys(EMAIL + Keys.ENTER)
 
     form_container = wait.until(
         EC.visibility_of_element_located((By.ID, "form")
         )
     )
     assert "ENTER ACCOUNT INFORMATION" in form_container.text
-    time.sleep(3)
 
     driver.execute_script("""
         const el = document.querySelector('div.grippy-host');
@@ -91,7 +95,7 @@ def test_automationexercise(driver):
     """)
 
     password = driver.find_element(By.CSS_SELECTOR, "input[data-qa='password']")
-    password.send_keys("123456")
+    password.send_keys(PASSWORD)
 
     day_select_element = driver.find_element(By.CSS_SELECTOR, "select[data-qa='days']")
     day_select = Select(day_select_element)
@@ -138,12 +142,35 @@ def test_automationexercise(driver):
     mobile_number = driver.find_element(By.CSS_SELECTOR, "input[data-qa='mobile_number']")
     mobile_number.send_keys("123456789")
 
-    time.sleep(3)
+# SOLUTION 1: Using JavaScript click to bypass ad overlays
+#    create_acc_button = driver.find_element(By.CSS_SELECTOR, "[data-qa='create-account']")
+#    driver.execute_script("arguments[0].click();", create_acc_button)
 
-    create_account_button = driver.find_element(By.CSS_SELECTOR, "button[data-qa='create-account']")
-    create_account_button.click()
+# SOLUTION 2: Browser smaller than 1000px, so no overlay
+# SOLUTION 3: use headless Browser, so no overlay
+    create_acc_button = driver.find_element(By.CSS_SELECTOR, "[data-qa='create-account']")
+    create_acc_button.click()
 
+    account_created_container = wait.until(
+        EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-qa='account-created']")
+        )
+    )
+    assert "ACCOUNT CREATED!" in account_created_container.text
 
+    continue_button = driver.find_element(By.CSS_SELECTOR, "[data-qa='continue-button']")
+    continue_button.click()
 
+    logged_in_info = driver.find_element(
+        By.XPATH,
+        "//li/a[contains(., 'Logged in as')]"
+    )
+    assert USERNAME in logged_in_info.text
 
+    delete_acc_button = driver.find_element(By.XPATH,"//a[@href='/delete_account']")
+    delete_acc_button.click()
+
+    account_deleted = driver.find_element(By.CSS_SELECTOR, "[data-qa='account-deleted']")
+    assert account_deleted.text == "ACCOUNT DELETED!"
+    continue_button = driver.find_element(By.CSS_SELECTOR, "[data-qa='continue-button']")
+    continue_button.click()
 
